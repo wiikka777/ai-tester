@@ -1,0 +1,9 @@
+Monthly adoption summary (cleaned last-success dataset)
+Months covered (all): 50
+Months displayed (n >= 100): 31
+Total predictions joined: 44250
+Missing submission_id in prediction file (outside row range): 0
+Peak AI rate month (all): 2022-10 (47.37%, n=19)
+Lowest AI rate month (all): 2021-10 (0.00%, n=1)
+Peak AI rate month (filtered): 2025-03 (28.41%, n=3168)
+Lowest AI rate month (filtered): 2021-12 (7.69%, n=416)

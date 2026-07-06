@@ -1,0 +1,8 @@
+CodeBERT AI rate after cutoff
+==============================
+Cutoff (UTC): 2022-11-01
+Total samples: 36,234
+AI predicted count: 7,295
+AI predicted rate: 20.13%
+Months covered: 37
+Missing submission IDs: 8016

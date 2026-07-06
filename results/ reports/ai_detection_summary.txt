@@ -1,0 +1,14 @@
+
+AI Detection Summary
+====================
+Total analyzed: 44,250
+AI-detected: 9,220 (20.84%)
+Human code: 35,030 (79.16%)
+High-risk (prob>=0.60): 7,189 (16.25%)
+
+Statistics:
+  Mean AI prob: 0.2496
+  Std AI prob: 0.2861
+  Min: 0.0023
+  Max: 0.9957
+

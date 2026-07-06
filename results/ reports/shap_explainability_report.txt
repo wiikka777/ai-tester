@@ -1,0 +1,66 @@
+
+==========================================================================================
+MODEL EXPLAINABILITY ANALYSIS REPORT
+XGBoost + CodeBERT for AI Code Detection
+==========================================================================================
+
+┌─ FEATURE IMPORTANCE RANKING ─────────────────────────────────────────┐
+│
+│ Rank  Feature                  Importance  Normalized  % of Total
+├──────────────────────────────────────────────────────────────────────┤
+│  1.   avg_entropy                 0.1806     0.1806     18.06%
+│  2.   perplexity                  0.1144     0.1144     11.44%
+│  3.   avg_line_length             0.1060     0.1060     10.60%
+│  4.   comment_ratio               0.1045     0.1045     10.45%
+│  5.   code_length                 0.1012     0.1012     10.12%
+│  6.   identifier_entropy          0.0967     0.0967      9.67%
+│  7.   ngram_repetition            0.0915     0.0915      9.15%
+│  8.   burstiness                  0.0727     0.0727      7.27%
+│  9.   avg_token_probability       0.0719     0.0719      7.19%
+│ 10.   std_line_length             0.0605     0.0605      6.05%
+│
+└──────────────────────────────────────────────────────────────────────┘
+
+┌─ SHAP EXPLAINABILITY FINDINGS ───────────────────────────────────────┐
+│
+│ Average |SHAP value| (how much each feature affects predictions):
+│
+│ avg_line_length        ██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████ 1.2672
+│ avg_entropy            ███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████ 1.1999
+│ code_length            ██████████████████████████████████████████████████████████████████████████████████ 0.8296
+│ perplexity             ██████████████████████████████████████████████████████████████ 0.6299
+│ avg_token_probability  ██████████████████████████████████████████████████████████ 0.5896
+│ burstiness             ██████████████████████████████████████ 0.3884
+│ ngram_repetition       █████████████████████████████████████ 0.3761
+│ std_line_length        ███████████████████████████████████ 0.3533
+│ comment_ratio          ████████████████████████ 0.2440
+│ identifier_entropy     ██████████████████████ 0.2223
+│
+└──────────────────────────────────────────────────────────────────────┘
+
+┌─ KEY INSIGHTS ───────────────────────────────────────────────────────┐
+│
+│ 1. TOP 3 MOST IMPORTANT FEATURES:
+│    1. avg_entropy                    (18.06% importance)
+│    2. perplexity                     (11.44% importance)
+│    3. avg_line_length                (10.60% importance)
+│
+│ 2. PERPLEXITY (used by GPTZero):
+│    - Rank: #2 out of 10
+│    - Importance: 11.44%
+│    - Why GPTZero alone is insufficient for code detection
+│
+│ 3. CODE-SPECIFIC FEATURES IMPORTANCE:
+│    - Top 5 code features combined: 44.04% importance
+│    - These features capture code structure patterns that differ between AI and human code
+│    - Examples:
+│      • Identifier entropy: AI generators tend to use more uniform naming
+│      • Comment ratio: Humans comment more frequently
+│      • Burstiness: AI code has different statistical patterns
+│
+│ 4. INTERPRETATION:
+│    ✓ Feature importance + SHAP values show that code-specific features are critical
+│    ✓ Generic text features (only perplexity) rank lower → need specialized features
+│    ✓ Model decisions are explainable: we can point to specific features for each prediction
+│
+└──────────────────────────────────────────────────────────────────────┘

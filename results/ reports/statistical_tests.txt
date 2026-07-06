@@ -1,0 +1,70 @@
+================================================================================
+STATISTICAL SIGNIFICANCE TESTING REPORT
+================================================================================
+
+Dataset Summary:
+  - AI samples: 60
+  - Student samples: 100
+
+Statistical Tests: Mann-Whitney U Test
+Effect Size: Cohen's d
+
+================================================================================
+
+PERPLEXITY:
+--------------------------------------------------------------------------------
+Descriptive Statistics:
+  AI-generated code:    2.6703 ± 0.7765
+  Student-written code: 3.7270 ± 1.6350
+  Mean difference:      -1.0567
+
+Mann-Whitney U Test:
+  U-statistic: 1605.00
+  z-score:     -4.9167
+  p-value:     8.878614e-07
+  Significance: extremely significant (p < 0.001)
+
+Effect Size:
+  Cohen's d:    -0.7666
+  Interpretation: medium
+
+================================================================================
+
+AVG TOKEN PROB:
+--------------------------------------------------------------------------------
+Descriptive Statistics:
+  AI-generated code:    0.9025 ± 0.0269
+  Student-written code: 0.8713 ± 0.0363
+  Mean difference:      0.0312
+
+Mann-Whitney U Test:
+  U-statistic: 4615.00
+  z-score:     5.6921
+  p-value:     1.267466e-08
+  Significance: extremely significant (p < 0.001)
+
+Effect Size:
+  Cohen's d:    0.9429
+  Interpretation: large
+
+================================================================================
+
+BURSTINESS:
+--------------------------------------------------------------------------------
+Descriptive Statistics:
+  AI-generated code:    0.8937 ± 0.1782
+  Student-written code: 0.8950 ± 0.2743
+  Mean difference:      -0.0013
+
+Mann-Whitney U Test:
+  U-statistic: 3056.00
+  z-score:     0.1974
+  p-value:     8.449123e-01
+  Significance: not significant (p >= 0.05)
+
+Effect Size:
+  Cohen's d:    -0.0053
+  Interpretation: negligible
+
+================================================================================
+

@@ -1,0 +1,118 @@
+================================================================================
+AI CODE DETECTION - PERFORMANCE EVALUATION REPORT
+================================================================================
+
+Dataset Summary:
+  - Total samples: 160
+  - AI samples: 60
+  - Student samples: 100
+
+================================================================================
+MODEL 1: SINGLE FEATURE (PERPLEXITY)
+================================================================================
+
+Optimal Perplexity Threshold: 3.7000
+
+Performance Metrics at Optimal Threshold:
+  - Accuracy:  0.6125 (61.25%)
+  - Precision: 0.4911 (49.11%)
+  - Recall:    0.9167 (91.67%)
+  - F1 Score:  0.6395
+
+ROC Analysis:
+  - AUC Score: 0.7325
+
+Confusion Matrix:
+                Predicted Student  Predicted AI
+True Student           43               57     
+True AI                 5               55     
+
+Interpretation:
+  - True Negatives (TN):  43 (correctly identified Student code)
+  - False Positives (FP): 57 (Student code misclassified as AI)
+  - False Negatives (FN): 5 (AI code misclassified as Student)
+  - True Positives (TP):  55 (correctly identified AI code)
+
+================================================================================
+MODEL 2: XGBOOST FUSION MODEL
+================================================================================
+
+Features Used (10):
+  1. perplexity
+  2. avg_token_probability
+  3. avg_entropy
+  4. burstiness
+  5. code_length
+  6. avg_line_length
+  7. std_line_length
+  8. comment_ratio
+  9. identifier_entropy
+  10. ngram_repetition
+
+Optimal XGBoost Probability Threshold: 0.5550
+
+Performance Metrics at Optimal Threshold:
+  - Accuracy:  0.8562 (85.62%)
+  - Precision: 0.8364 (83.64%)
+  - Recall:    0.7667 (76.67%)
+  - F1 Score:  0.8000
+
+ROC Analysis:
+  - AUC Score: 0.9004
+
+Confusion Matrix:
+                Predicted Student  Predicted AI
+True Student           91               9      
+True AI                14               46     
+
+Interpretation:
+  - True Negatives (TN):  91 (correctly identified Student code)
+  - False Positives (FP): 9 (Student code misclassified as AI)
+  - False Negatives (FN): 14 (AI code misclassified as Student)
+  - True Positives (TP):  46 (correctly identified AI code)
+
+================================================================================
+IMPROVEMENT ANALYSIS
+================================================================================
+
+AUC Improvement:      +0.1679 (+22.92%)
+F1 Score Improvement: +0.1605 (+25.09%)
+Accuracy Improvement: +0.2437 (+39.80%)
+
+--------------------------------------------------------------------------------
+FUSION MODEL (Logistic Regression with Multiple Features)
+--------------------------------------------------------------------------------
+
+Features Used: perplexity, avg_token_probability, avg_entropy, burstiness, code_length, avg_line_length, std_line_length, comment_ratio, identifier_entropy, ngram_repetition
+Fusion Model ROC AUC (5-fold CV): 0.9004
+
+Optimal Fusion Probability Threshold: 0.5550
+
+Performance Metrics at Optimal Threshold (Fusion):
+  - Accuracy:  0.8562 (85.62%)
+  - Precision: 0.8364 (83.64%)
+  - Recall:    0.7667 (76.67%)
+  - F1 Score:  0.8000
+
+Confusion Matrix (Fusion):
+                Predicted Student  Predicted AI
+True Student           91               9      
+True AI                14               46     
+
+Interpretation (Fusion):
+  - True Negatives (TN):  91 (correctly identified Student code)
+  - False Positives (FP): 9 (Student code misclassified as AI)
+  - False Negatives (FN): 14 (AI code misclassified as Student)
+  - True Positives (TP):  46 (correctly identified AI code)
+
+--------------------------------------------------------------------------------
+COMPARISON
+--------------------------------------------------------------------------------
+Single Feature (Perplexity) vs Fusion Model:
+  Metric         | Perplexity | Fusion Model | Improvement
+  Accuracy       | 0.6125     | 0.8562      | +0.2437
+  Precision      | 0.4911     | 0.8364      | +0.3453
+  Recall         | 0.9167     | 0.7667      | -0.1500
+  F1 Score       | 0.6395     | 0.8000      | +0.1605
+  AUC            | 0.7325     | 0.9004      | +0.1679
+================================================================================

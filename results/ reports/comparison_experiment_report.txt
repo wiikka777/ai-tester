@@ -1,0 +1,44 @@
+================================================================================
+FINAL REPORT
+================================================================================
+
+[CONCLUSIONS]
+
+1. Part 1 Results:
+   ✓ Complete evaluation with ground truth labels
+   ✓ 5-fold cross-validation results available
+   ✓ Class-weighted training for imbalanced data
+
+2. Part 2 Results:
+   ✓ Three independent detectors evaluated
+   ✓ 5-dimensional analysis completed
+   ✓ Distribution comparison: GPTZero 0.0%, DetectGPT 20.0%
+   ✓ Agreement rate: 80.0%
+   ✓ Risk assessment: 0 high-risk samples flagged
+
+[PART 1 AGGREGATED METRICS]
+  GPTZero
+    ACCURACY     = 0.8444 ± 0.0184
+    PRECISION    = 0.6000 ± 0.4899
+    RECALL       = 0.0833 ± 0.0913
+    F1           = 0.1415 ± 0.1464
+    AUC          = 0.4976 ± 0.0400
+  DetectGPT
+    ACCURACY     = 0.6500 ± 0.0283
+    PRECISION    = 0.1597 ± 0.0609
+    RECALL       = 0.2667 ± 0.1106
+    F1           = 0.1992 ± 0.0782
+    AUC          = 0.5053 ± 0.0522
+  CodeBERT
+    ACCURACY     = 0.9111 ± 0.0299
+    PRECISION    = 0.7440 ± 0.1012
+    RECALL       = 0.7333 ± 0.1333
+    F1           = 0.7308 ± 0.0932
+    AUC          = 0.9465 ± 0.0383
+
+[PART 2 SUMMARY]
+  GPTZero AI rate: 0.00%
+  DetectGPT AI rate: 20.00%
+  Agreement rate: 80.00%
+  High risk samples: 0
+  Uncertain samples: 2
